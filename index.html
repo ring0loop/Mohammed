@@ -1,409 +1,1273 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Modern Topics Portfolio</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Modern Topics Portfolio by Mohammed Boumjdad — civil engineering, athletic performance, pet care, green cities, clean energy, and space engineering." />
+  <meta name="theme-color" content="#0b1110" />
+  <title>Modern Topics Portfolio | Mohammed Boumjdad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1110;
+      --bg-elevated: #111a18;
+      --card: #141f1c;
+      --card-hover: #192622;
+      --text: #f3f7f5;
+      --muted: #b5c4be;
+      --subtle: #7c9089;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --gold: #eab308;
+      --gold-soft: rgba(234, 179, 8, 0.14);
+      --line: rgba(255, 255, 255, 0.09);
+      --glass: rgba(11, 17, 16, 0.78);
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --max-w: 1180px;
+    }
 
-<style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
+    body.light-mode {
+      color-scheme: light;
+      --bg: #f6f8f7;
+      --bg-elevated: #ffffff;
+      --card: #ffffff;
+      --card-hover: #f9fbfa;
+      --text: #0f1c18;
+      --muted: #42544d;
+      --subtle: #687b73;
+      --accent: #059669;
+      --accent-soft: rgba(5, 150, 105, 0.11);
+      --gold: #ca8a04;
+      --gold-soft: rgba(202, 138, 4, 0.12);
+      --line: rgba(15, 28, 24, 0.1);
+      --glass: rgba(246, 248, 247, 0.82);
+      --shadow: 0 18px 45px rgba(15, 28, 24, 0.07);
+    }
 
-html{
-    scroll-behavior:smooth;
-}
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-body{
-    background:#121212;
-    color:#ffffff;
-    font-family:Arial, Helvetica, sans-serif;
-    line-height:1.8;
-}
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 96px;
+    }
 
-/* Header */
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, var(--accent-soft), transparent 36%),
+        radial-gradient(circle at 88% 18%, var(--gold-soft), transparent 34%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.78;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.35s ease, color 0.35s ease;
+    }
 
-header{
-    padding:60px;
-    border-left:8px solid #FFD400;
-}
+    h1, h2, h3, h4, .brand-name, .filter-btn, .control-btn {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
 
-header h1{
-    font-size:60px;
-    font-weight:900;
-    text-transform:uppercase;
-    margin-bottom:10px;
-}
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
 
-header p{
-    color:#FFD400;
-    font-size:18px;
-    font-weight:bold;
-}
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
 
-/* Navigation */
+    .progress-wrap {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: 3px;
+      z-index: 400;
+      background: transparent;
+    }
 
-nav{
-    background:#1A1A1A;
-    border-top:3px solid #FFD400;
-    border-bottom:3px solid #FFD400;
-    padding:20px;
-    text-align:center;
-    position:sticky;
-    top:0;
-    z-index:100;
-}
+    #progressBar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      transition: width 0.1s linear;
+    }
 
-nav a{
-    color:white;
-    text-decoration:none;
-    margin:0 15px;
-    font-weight:bold;
-    text-transform:uppercase;
-}
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 300;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: var(--glass);
+      border-bottom: 1px solid var(--line);
+    }
 
-nav a:hover{
-    color:#FFD400;
-}
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
 
-/* Sections */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+    }
 
-section{
-    max-width:1200px;
-    margin:60px auto;
-    padding:40px;
-    border-left:6px solid #FFD400;
-}
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--gold));
+      color: #08100d;
+      font-weight: 800;
+      font-size: 0.92rem;
+      flex-shrink: 0;
+    }
 
-.topic{
-    display:flex;
-    gap:40px;
-    align-items:flex-start;
-}
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
 
-.topic img{
-    width:420px;
-    min-width:420px;
-    border:8px solid #FFD400;
-    padding:8px;
-    background:black;
-}
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 8px;
+      transition: color 0.2s, background 0.2s;
+    }
 
-.topic-content{
-    flex:1;
-}
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text);
+      background: var(--accent-soft);
+    }
 
-h2{
-    display:inline-block;
-    background:#FFD400;
-    color:black;
-    padding:3px 10px;
-    font-size:16px;
-    font-weight:900;
-    margin-bottom:15px;
-}
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
 
-h3{
-    font-size:64px;
-    line-height:0.95;
-    margin-bottom:30px;
-    text-transform:uppercase;
-    font-weight:900;
-}
+    .control-btn {
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: transform 0.2s, border-color 0.2s, background 0.2s;
+    }
 
-p{
-    font-size:21px;
-    color:#f3f3f3;
-    margin-bottom:20px;
-}
+    .control-btn:hover {
+      border-color: var(--accent);
+      background: var(--card-hover);
+      transform: translateY(-1px);
+    }
 
-/* Footer */
+    .menu-toggle {
+      display: none;
+    }
 
-footer{
-    text-align:center;
-    padding:30px;
-    border-top:3px solid #FFD400;
-    margin-top:50px;
-    background:#181818;
-}
+    .hero {
+      max-width: var(--max-w);
+      margin: 36px auto 0;
+      padding: 0 24px;
+    }
 
-/* Mobile */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 24px;
+      align-items: stretch;
+    }
 
-@media(max-width:900px){
+    .hero-main, .hero-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+    }
 
-header h1{
-    font-size:40px;
-}
+    .hero-main {
+      padding: clamp(28px, 4.5vw, 52px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
 
-.topic{
-    flex-direction:column;
-}
+    .hero-main::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      filter: blur(48px);
+      right: -70px;
+      top: -70px;
+      pointer-events: none;
+    }
 
-.topic img{
-    width:100%;
-    min-width:100%;
-}
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
 
-h3{
-    font-size:40px;
-}
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
 
-p{
-    font-size:18px;
-}
+    .hero h1 span {
+      background: linear-gradient(120deg, var(--accent), var(--gold));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
 
-}
-</style>
+    .hero-desc {
+      color: var(--muted);
+      font-size: 1.02rem;
+      max-width: 60ch;
+      margin-bottom: 28px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #0d9488);
+      color: #ffffff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.28);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--line);
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .hero-card {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--accent), var(--gold));
+      color: #08100d;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .profile-name {
+      font-size: 1.08rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .profile-role {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .stat-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .stat-num {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    .filter-bar-wrap {
+      max-width: var(--max-w);
+      margin: 28px auto 0;
+      padding: 0 24px;
+    }
+
+    .filter-bar {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow);
+    }
+
+    .filter-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--subtle);
+      margin-right: 4px;
+      padding-left: 4px;
+    }
+
+    .filter-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 13px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text);
+      background: var(--bg-elevated);
+    }
+
+    .filter-btn.is-active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    main {
+      max-width: var(--max-w);
+      margin: 28px auto 72px;
+      padding: 0 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .topic-section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: clamp(24px, 4vw, 44px);
+      box-shadow: var(--shadow);
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .topic-section:hover {
+      border-color: rgba(16, 185, 129, 0.32);
+    }
+
+    .topic-section.is-hidden {
+      display: none;
+    }
+
+    .topic-layout {
+      display: grid;
+      grid-template-columns: minmax(280px, 0.88fr) minmax(0, 1.22fr);
+      gap: clamp(24px, 4vw, 46px);
+      align-items: start;
+    }
+
+    .media-col {
+      position: sticky;
+      top: 94px;
+    }
+
+    .media-frame {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--bg-elevated);
+      aspect-ratio: 4 / 3;
+    }
+
+    .media-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+
+    .topic-section:hover .media-frame img {
+      transform: scale(1.03);
+    }
+
+    .media-caption {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--subtle);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .topic-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .topic-num {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+
+    .topic-cat {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .topic-title {
+      font-size: clamp(1.55rem, 3vw, 2.25rem);
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    .prose-block p {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 15px;
+    }
+
+    .prose-block p:last-child {
+      margin-bottom: 0;
+    }
+
+    .highlight-note {
+      margin-top: 22px;
+      padding: 15px 18px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border-left: 4px solid var(--gold);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .highlight-note strong {
+      color: var(--text);
+    }
+
+    .refs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .ref-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ref-topic {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .ref-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .ref-link {
+      font-size: 0.84rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .ref-link:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      background: var(--card);
+      padding: 32px 24px;
+      text-align: center;
+    }
+
+    .footer-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .footer-brand {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .footer-sub {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    #backToTop {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 1.15rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: all 0.25s ease;
+      z-index: 250;
+    }
+
+    #backToTop.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .topic-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .media-col {
+        position: static;
+      }
+
+      .media-frame {
+        aspect-ratio: 16 / 10;
+        max-width: 620px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--card);
+        border-bottom: 1px solid var(--line);
+        padding: 14px 24px 18px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        box-shadow: var(--shadow);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 10px 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
 </head>
-
 <body>
-
-<header>
-    <h1>Modern Topics Portfolio</h1>
-    <p>ENGINEERING STUDENT • FUTURE • AI • INNOVATION</p>
-</header>
-
-<nav>
-    <a href="#about">About Me</a>
-    <a href="#technology">Technology</a>
-    <a href="#nomad">Digital Nomad</a>
-    <a href="#animals">Animal Behavior</a>
-    <a href="#meat">Eat Less Meat</a>
-    <a href="#hazards">Natural Hazards</a>
-</nav>
-
-<!-- ABOUT -->
-
-<section id="about">
-
-<div class="topic">
-
-<img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=80"
-alt="Engineering Student">
-
-<div class="topic-content">
-
-<h2>ABOUT MYSELF</h2>
-
-<h3>
-ENGINEERING<br>
-STUDENT
-</h3>
-
-<p>
-My name is Mohammed Ali Hussain Ibrahim Al-Musabeh. I am a university student pursuing a degree in engineering, constantly striving for self-development and acquiring the knowledge and skills necessary to achieve my future ambitions.
-</p>
-
-<p>
-I chose this field because of its vital role in advancing society and improving lives. My goal is to become a successful engineer whose work directly benefits my country and community.
-</p>
-
-<p>
-Among my most prominent qualities are ambition, determination, and a passion for exploration and learning. I strongly believe that success requires patience, hard work, and effective time management.
-</p>
-
-<p>
-Ultimately, I aspire to excel in both my academic journey and professional career while continuing to learn and develop new skills.
-</p>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- TECHNOLOGY -->
-
-<section id="technology">
-
-<div class="topic">
-
-<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRUl7kZJ9pBqRzJ6oXWeqGqVHL2MI9471Q71NfIyM-0-A&s=10"
-alt="Technology">
-
-<div class="topic-content">
-
-<h2>MODERN TECHNOLOGY</h2>
-
-<h3>
-FUTURE<br>
-AI &<br>
-INNOVATION
-</h3>
-
-<p>
-Modern technology is reshaping the world in powerful and exciting ways. From smartphones and cloud computing to artificial intelligence and smart homes, technology has transformed how people live, work, communicate, and access information.
-</p>
-
-<p>
-It enables individuals to connect globally, learn new skills online, and complete tasks efficiently. Intelligent systems are transforming industries by improving productivity and reducing human error.
-</p>
-
-<p>
-Although challenges such as privacy concerns and digital dependence exist, technology remains a driving force behind innovation, progress, and economic growth.
-</p>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- DIGITAL NOMAD -->
-
-<section id="nomad">
-
-<div class="topic">
-
-<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrJe3gPzYS-xjYzuH2TrrLZWC81Go7vjUtj0PEnPAZuA&s=10"
-alt="Digital Nomad">
-
-<div class="topic-content">
-
-<h2>DIGITAL NOMAD</h2>
-
-<h3>
-LIFESTYLE<br>
-AND<br>
-FREEDOM
-</h3>
-
-<p>
-The digital nomad lifestyle has emerged as a significant contemporary phenomenon in the era of digital transformation. It reflects the increasing integration of technology into professional and personal life.
-</p>
-
-<p>
-Digital nomads use advanced communication technologies to work remotely while traveling and exploring new environments around the world.
-</p>
-
-<p>
-This lifestyle promotes cultural awareness, adaptability, continuous learning, and personal development through exposure to different societies and perspectives.
-</p>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- DOLPHINS -->
-
-<section id="animals">
-
-<div class="topic">
-
-<img src="https://sm.pcmag.com/t/pcmag_mear/news/g/googles-ai/googles-ai-is-learning-to-talk-to-dolphins-for-interspecies_r3a4.1920.jpg"
-alt="Dolphin">
-
-<div class="topic-content">
-
-<h2>ANIMAL BEHAVIOR</h2>
-
-<h3>
-DOLPHINS SHARE<br>
-REMARKABLE<br>
-TRAITS WITH<br>
-HUMAN BEINGS
-</h3>
-
-<p>
-Dolphins are among the most intelligent animals in the world and display several characteristics that are similar to those of humans. They live in highly social groups and cooperate with one another when searching for food and protecting group members.
-</p>
-
-<p>
-Dolphins communicate using a variety of sounds, whistles, and body movements, allowing them to exchange information and maintain strong social bonds.
-</p>
-
-<p>
-Research has shown that dolphins can recognize themselves in mirrors, a trait associated with self-awareness. Although dolphins and humans differ in many ways, studying dolphin behavior helps scientists better understand intelligence, communication, and social relationships in the animal kingdom.
-</p>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- EAT LESS MEAT -->
-
-<section id="meat">
-
-<div class="topic">
-
-<img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=80"
-alt="Healthy Food">
-
-<div class="topic-content">
-
-<h2>NUTRITION</h2>
-
-<h3>
-IS IT BETTER<br>
-TO EAT LESS<br>
-MEAT?
-</h3>
-
-<p>
-Reducing meat consumption has become an important topic due to its potential health and environmental benefits.
-</p>
-
-<p>
-A diet rich in vegetables, fruits, grains, and legumes can contribute to better overall health while supporting a more sustainable lifestyle.
-</p>
-
-<p>
-Although meat provides valuable nutrients such as protein and iron, moderation and balance remain important for maintaining good health and well-being.
-</p>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- NATURAL HAZARDS -->
-
-<section id="hazards">
-
-<div class="topic">
-
-<img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=80"
-alt="Natural Hazards">
-
-<div class="topic-content">
-
-<h2>NATURAL HAZARDS</h2>
-
-<h3>
-UNDERSTANDING<br>
-NATURAL<br>
-DISASTERS
-</h3>
-
-<p>
-Natural hazards include earthquakes, floods, hurricanes, volcanic eruptions, and landslides. These events can have significant impacts on communities and infrastructure.
-</p>
-
-<p>
-Advancements in science and technology allow authorities to predict certain hazards, issue warnings, and improve emergency response systems.
-</p>
-
-<p>
-Understanding natural hazards helps societies reduce risks, protect lives, and become more resilient in the face of environmental challenges.
-</p>
-
-</div>
-
-</div>
-
-</section>
-
-<footer>
-<h4>© 2026 Mohammed Ali Hussain Ibrahim Al-Musabeh</h4>
-<p>Engineering Student Portfolio</p>
-</footer>
-
+  <div class="progress-wrap" aria-hidden="true">
+    <div id="progressBar"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">MB</span>
+        <span class="brand-name">Mohammed Boumjdad</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="#about">About Me</a>
+        <a href="#green-cities">Green Cities</a>
+        <a href="#sports-science">Sports &amp; Fitness</a>
+        <a href="#pets-care">Pets &amp; Care</a>
+        <a href="#clean-energy">Clean Energy</a>
+        <a href="#space-tech">Space &amp; Tech</a>
+        <a href="#references">References</a>
+      </nav>
+
+      <div class="actions">
+        <button id="themeToggle" class="control-btn" type="button" aria-label="Toggle color theme">
+          <span id="themeIcon">☀️</span>
+          <span id="themeText">Light</span>
+        </button>
+        <button id="menuToggle" class="control-btn menu-toggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation menu">
+          ☰ Menu
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="top" class="hero">
+    <div class="hero-grid">
+      <div class="hero-main">
+        <div>
+          <div class="eyebrow">Engineering • Athletics • Pet Care • Modern Ideas</div>
+          <h1>Modern Topics <span>Portfolio</span></h1>
+          <p class="hero-desc">
+            Curated essays by <strong>Mohammed Boumjdad</strong> exploring civil engineering, sustainable urban design, athletic performance, responsible pet care, clean energy systems, and modern space technology.
+          </p>
+        </div>
+        <div class="hero-cta-row">
+          <a href="#about" class="btn-primary">Explore About Me →</a>
+          <a href="#references" class="btn-secondary">View Sources</a>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="Author Summary">
+        <div class="profile-header">
+          <div class="avatar">MB</div>
+          <div>
+            <div class="profile-name">Mohammed Boumjdad</div>
+            <div class="profile-role">Civil Engineering • Athlete • Pet Lover</div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-num">06</div>
+            <div class="stat-label">Structured Topics</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">14</div>
+            <div class="stat-label">Sentences Each</div>
+          </div>
+        </div>
+
+        <div class="tag-cloud">
+          <span class="tag">Civil Engineering</span>
+          <span class="tag">Strength &amp; Fitness</span>
+          <span class="tag">Pet Care</span>
+          <span class="tag">Sustainability</span>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="filter-bar-wrap">
+    <div class="filter-bar" role="group" aria-label="Filter topics">
+      <span class="filter-label">Filter:</span>
+      <button class="filter-btn is-active" type="button" data-filter="all">All Topics (6)</button>
+      <button class="filter-btn" type="button" data-filter="personal">About Me</button>
+      <button class="filter-btn" type="button" data-filter="engineering">Engineering &amp; Energy</button>
+      <button class="filter-btn" type="button" data-filter="lifestyle">Sports &amp; Pets</button>
+      <button class="filter-btn" type="button" data-filter="science">Space &amp; Innovation</button>
+    </div>
+  </div>
+
+  <main>
+    <!-- 01. ABOUT ME (14 Sentences) -->
+    <section id="about" class="topic-section reveal" data-category="personal">
+      <div class="topic-layout">
+        <div class="media-col">
+          <div class="media-frame">
+            <img
+              src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1000&q=80"
+              alt="Architectural blueprints, helmet, and civil engineering workspace"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="media-caption">
+            <span>Civil Engineering &amp; Daily Life</span>
+            <span>Topic 01 / 14 Sentences</span>
+          </div>
+        </div>
+
+        <div class="topic-content">
+          <div class="topic-meta">
+            <span class="topic-num">01 • ABOUT ME</span>
+            <span class="topic-cat">Engineering, Sports &amp; Pets</span>
+          </div>
+          <h2 class="topic-title">Mohammed Boumjdad: Engineering, Fitness &amp; Pets</h2>
+
+          <div class="prose-block">
+            <p>
+              My name is Mohammed Boumjdad, and I am a dedicated student with a strong passion for the engineering field. Engineering attracts me because it turns analytical thinking and scientific principles into practical structures and real-world solutions. Studying engineering teaches me how to break complex problems into clear steps and design reliable systems. I enjoy learning about structural mechanics, modern materials, and smart infrastructure that improve everyday life. Building projects that last and serve communities is one of my biggest long-term ambitions.
+            </p>
+            <p>
+              Alongside my engineering interests, I am an active person who loves sports and regular physical training. Exercise keeps my mind sharp, relieves academic stress, and builds steady discipline in my daily routine. Whether I am lifting weights, conditioning, or focusing on recovery, sports push me to stay consistent. I believe physical strength and mental focus support each other whenever challenges become demanding.
+            </p>
+            <p>
+              Another major part of who I am is my love for raising and caring for pets. Spending time with animals brings warmth, patience, and a refreshing sense of balance to my day. Taking care of pets teaches responsibility because their health and comfort depend on consistent attention. Combining engineering discipline, athletic energy, and care for animals shapes my personal identity. Together, these interests keep me grounded, motivated, and eager to keep growing every day.
+            </p>
+          </div>
+
+          <div class="highlight-note">
+            <strong>Core Identity:</strong> Engineering mindset, athletic consistency, and compassionate pet care.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. SUSTAINABLE ARCHITECTURE & GREEN CITIES (14 Sentences) -->
+    <section id="green-cities" class="topic-section reveal" data-category="engineering">
+      <div class="topic-layout">
+        <div class="media-col">
+          <div class="media-frame">
+            <img
+              src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1000&q=80"
+              alt="Modern sustainable glass and steel building facade"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="media-caption">
+            <span>Sustainable Urban Design</span>
+            <span>Topic 02 / 14 Sentences</span>
+          </div>
+        </div>
+
+        <div class="topic-content">
+          <div class="topic-meta">
+            <span class="topic-num">02 • URBAN DESIGN</span>
+            <span class="topic-cat">Engineering &amp; Sustainability</span>
+          </div>
+          <h2 class="topic-title">Sustainable Architecture &amp; Green Cities</h2>
+
+          <div class="prose-block">
+            <p>
+              Rapid urbanization is reshaping cities across the globe and creating new demands on infrastructure. Sustainable architecture aims to reduce environmental impact while improving comfort for residents. Engineers and architects achieve this by selecting low-carbon materials and optimizing building orientation. Natural daylighting and efficient insulation lower cooling and heating energy needs throughout the year. Green roofs and vertical gardens also help cool dense neighborhoods and absorb rainwater.
+            </p>
+            <p>
+              Smart water management is another vital pillar of modern green city planning. Permeable pavements allow stormwater to filter into the ground instead of flooding streets. Greywater recycling systems reuse water from sinks and showers for landscape irrigation. Public transit networks, bike lanes, and walkable streets reduce traffic congestion and air pollution.
+            </p>
+            <p>
+              When cities integrate nature with smart engineering, neighborhoods become healthier and more resilient. Long-term planning ensures that urban growth protects ecosystems for future generations. Sustainable design proves that economic progress and environmental care can move forward together. Every thoughtfully planned street and building contributes to a cleaner urban future.
+            </p>
+          </div>
+
+          <div class="highlight-note">
+            <strong>Key Takeaway:</strong> Efficient materials, smart water systems, and walkable spaces define resilient cities.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. SPORTS SCIENCE & ATHLETIC PERFORMANCE (14 Sentences) -->
+    <section id="sports-science" class="topic-section reveal" data-category="lifestyle">
+      <div class="topic-layout">
+        <div class="media-col">
+          <div class="media-frame">
+            <img
+              src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1000&q=80"
+              alt="Modern gym equipment for strength and athletic conditioning"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="media-caption">
+            <span>Strength, Conditioning &amp; Recovery</span>
+            <span>Topic 03 / 14 Sentences</span>
+          </div>
+        </div>
+
+        <div class="topic-content">
+          <div class="topic-meta">
+            <span class="topic-num">03 • SPORTS &amp; FITNESS</span>
+            <span class="topic-cat">Performance &amp; Recovery</span>
+          </div>
+          <h2 class="topic-title">Sports Science &amp; Athletic Performance</h2>
+
+          <div class="prose-block">
+            <p>
+              Athletic performance depends on far more than raw effort during a single workout. Progressive overload helps muscles adapt safely by gradually increasing resistance or volume over time. Proper movement technique protects joints and maximizes force production during demanding exercises. Warm-ups prepare the cardiovascular system and nervous system before heavy exertion begins. Tracking workouts helps athletes spot plateaus and adjust training plans intelligently.
+            </p>
+            <p>
+              Nutrition and hydration play an equally critical role in supporting physical progress. Adequate protein supplies the building blocks needed to repair muscle fibers after training. Complex carbohydrates replenish glycogen stores so energy stays high during intense sessions. Drinking enough water supports circulation, temperature regulation, and overall endurance.
+            </p>
+            <p>
+              Quality sleep is when the body performs its deepest physical and neurological recovery. Overtraining without rest increases fatigue and raises the risk of avoidable injuries. Consistency over months and years always outperforms extreme short-term routines. Smart training habits build lasting strength, stamina, and confidence.
+            </p>
+          </div>
+
+          <div class="highlight-note">
+            <strong>Key Takeaway:</strong> Progressive training, proper fueling, and sufficient sleep drive sustainable gains.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. THE BOND BETWEEN HUMANS AND PETS (14 Sentences) -->
+    <section id="pets-care" class="topic-section reveal" data-category="lifestyle">
+      <div class="topic-layout">
+        <div class="media-col">
+          <div class="media-frame">
+            <img
+              src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=1000&q=80"
+              alt="Happy dogs enjoying outdoor exercise and companionship"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="media-caption">
+            <span>Companionship &amp; Animal Welfare</span>
+            <span>Topic 04 / 14 Sentences</span>
+          </div>
+        </div>
+
+        <div class="topic-content">
+          <div class="topic-meta">
+            <span class="topic-num">04 • PETS &amp; CARE</span>
+            <span class="topic-cat">Companionship &amp; Responsibility</span>
+          </div>
+          <h2 class="topic-title">The Bond Between Humans and Pets</h2>
+
+          <div class="prose-block">
+            <p>
+              Pets have been close companions to humans for thousands of years across many cultures. Their loyal presence can ease loneliness and create a calming atmosphere at home. Interacting with animals often lowers stress levels and encourages daily movement outdoors. Caring for a pet also introduces a predictable rhythm of feeding, play, and rest. Many people find emotional comfort in the simple trust a pet shows.
+            </p>
+            <p>
+              Responsible pet ownership requires understanding each species' specific needs and instincts. Balanced nutrition, clean water, and safe living spaces form the foundation of animal health. Regular veterinary checkups and vaccinations help prevent illnesses before they become serious. Mental stimulation and gentle training keep pets engaged and well-adjusted.
+            </p>
+            <p>
+              Adopting or raising a pet is a commitment that lasts for years. Owners must plan for time, budget, and daily care even during busy schedules. Treating animals with kindness and respect reflects empathy and maturity. A healthy bond with a pet enriches both the animal's life and the owner's.
+            </p>
+          </div>
+
+          <div class="highlight-note">
+            <strong>Key Takeaway:</strong> Compassionate care, routine health checks, and patience build a lasting bond with pets.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. RENEWABLE ENERGY & FUTURE POWER GRIDS (14 Sentences) -->
+    <section id="clean-energy" class="topic-section reveal" data-category="engineering">
+      <div class="topic-layout">
+        <div class="media-col">
+          <div class="media-frame">
+            <img
+              src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1000&q=80"
+              alt="Solar energy panels capturing sunlight under a clear sky"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="media-caption">
+            <span>Clean Power &amp; Grid Innovation</span>
+            <span>Topic 05 / 14 Sentences</span>
+          </div>
+        </div>
+
+        <div class="topic-content">
+          <div class="topic-meta">
+            <span class="topic-num">05 • CLEAN ENERGY</span>
+            <span class="topic-cat">Engineering &amp; Power Systems</span>
+          </div>
+          <h2 class="topic-title">Renewable Energy &amp; Future Power Grids</h2>
+
+          <div class="prose-block">
+            <p>
+              Energy systems are undergoing a major shift toward cleaner and more diverse sources. Solar and wind technologies have become faster to deploy and more cost-effective than ever. However, sunlight and wind vary by weather and time of day. Engineers solve this challenge using battery storage, pumped hydro, and smarter grid balancing. Modern grids use sensors and software to match electricity supply with real-time demand.
+            </p>
+            <p>
+              Microgrids allow local communities, campuses, and facilities to generate and manage power independently. This capability improves reliability when main transmission lines face extreme weather or maintenance. Upgrading high-voltage lines also reduces energy loss across long distances. Industrial efficiency improvements help factories use less power while maintaining output.
+            </p>
+            <p>
+              Transitioning to cleaner energy supports economic growth and reduces greenhouse gas emissions. Skilled engineers are essential for designing safe, affordable, and dependable power networks. Innovation in storage and grid control will shape how society powers tomorrow. Reliable electricity remains the backbone of modern industry and daily comfort.
+            </p>
+          </div>
+
+          <div class="highlight-note">
+            <strong>Key Takeaway:</strong> Energy storage and smart grid engineering turn variable renewables into dependable power.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. SPACE EXPLORATION & MODERN ENGINEERING (14 Sentences) -->
+    <section id="space-tech" class="topic-section reveal" data-category="science">
+      <div class="topic-layout">
+        <div class="media-col">
+          <div class="media-frame">
+            <img
+              src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=80"
+              alt="View of Earth illuminated at night with global network lights from orbit"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="media-caption">
+            <span>Orbital Systems &amp; Exploration</span>
+            <span>Topic 06 / 14 Sentences</span>
+          </div>
+        </div>
+
+        <div class="topic-content">
+          <div class="topic-meta">
+            <span class="topic-num">06 • SPACE &amp; TECH</span>
+            <span class="topic-cat">Aerospace &amp; Innovation</span>
+          </div>
+          <h2 class="topic-title">Space Exploration &amp; Modern Engineering</h2>
+
+          <div class="prose-block">
+            <p>
+              Space exploration pushes human engineering to operate in some of the harshest environments imaginable. Spacecraft must withstand extreme temperatures, vacuum conditions, and radiation while staying lightweight. Reusable launch vehicles and precision robotics have lowered the cost of reaching orbit. Satellites circling Earth enable global navigation, weather forecasting, and rapid communications. Earth-observation data also helps researchers monitor climate patterns and natural resources.
+            </p>
+            <p>
+              New lunar and deep-space missions rely on advanced propulsion, life support, and autonomous navigation. Developing closed-loop systems for air, water, and energy is vital for long missions. These space technologies often inspire practical innovations back on Earth. Lightweight composites, medical sensors, and water filtration tools have benefited from aerospace research.
+            </p>
+            <p>
+              International cooperation makes ambitious space missions safer and more scientifically rewarding. Managing orbital debris is also becoming a priority to keep space lanes clear. Exploring space reminds humanity of the value of curiosity, teamwork, and careful engineering. Every mission expands what is technically possible for future generations.
+            </p>
+          </div>
+
+          <div class="highlight-note">
+            <strong>Key Takeaway:</strong> Aerospace engineering drives orbital connectivity, climate monitoring, and spin-off technologies.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REFERENCES -->
+    <section id="references" class="topic-section reveal" data-category="all">
+      <div class="topic-meta">
+        <span class="topic-num">SOURCES</span>
+        <span class="topic-cat">Reference Links</span>
+      </div>
+      <h2 class="topic-title">References &amp; Further Reading</h2>
+      <p class="hero-desc" style="margin-bottom: 0;">
+        Selected institutional resources supporting the themes covered in this portfolio.
+      </p>
+
+      <div class="refs-grid">
+        <div class="ref-card">
+          <div>
+            <div class="ref-topic">Green Cities</div>
+            <div class="ref-title">UN Environment Programme — Cities and Climate Change</div>
+          </div>
+          <a class="ref-link" href="https://www.unep.org/explore-topics/resource-efficiency/what-we-do/cities" target="_blank" rel="noopener noreferrer">Visit UNEP →</a>
+        </div>
+
+        <div class="ref-card">
+          <div>
+            <div class="ref-topic">Sports &amp; Activity</div>
+            <div class="ref-title">World Health Organization — Physical Activity Guidelines</div>
+          </div>
+          <a class="ref-link" href="https://www.who.int/news-room/fact-sheets/detail/physical-activity" target="_blank" rel="noopener noreferrer">Read WHO Fact Sheet →</a>
+        </div>
+
+        <div class="ref-card">
+          <div>
+            <div class="ref-topic">Pet Care</div>
+            <div class="ref-title">ASPCA — General Dog &amp; Pet Care Resources</div>
+          </div>
+          <a class="ref-link" href="https://www.aspca.org/pet-care/general-pet-care" target="_blank" rel="noopener noreferrer">Explore ASPCA →</a>
+        </div>
+
+        <div class="ref-card">
+          <div>
+            <div class="ref-topic">Clean Energy</div>
+            <div class="ref-title">International Energy Agency — Renewables Overview</div>
+          </div>
+          <a class="ref-link" href="https://www.iea.org/energy-system/renewables" target="_blank" rel="noopener noreferrer">Explore IEA →</a>
+        </div>
+
+        <div class="ref-card">
+          <div>
+            <div class="ref-topic">Space &amp; Tech</div>
+            <div class="ref-title">NASA — Missions &amp; Space Exploration</div>
+          </div>
+          <a class="ref-link" href="https://www.nasa.gov/missions/" target="_blank" rel="noopener noreferrer">Visit NASA →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">© 2026 Mohammed Boumjdad</div>
+      <div class="footer-sub">Modern Topics Portfolio • Engineering, Fitness &amp; Pet Care</div>
+    </div>
+  </footer>
+
+  <button id="backToTop" type="button" aria-label="Back to top" title="Back to top">↑</button>
+
+  <script>
+    const body = document.body;
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeText = document.getElementById('themeText');
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    const progressBar = document.getElementById('progressBar');
+    const backToTop = document.getElementById('backToTop');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const sections = document.querySelectorAll('.topic-section');
+
+    function setTheme(mode) {
+      const isLight = mode === 'light';
+      body.classList.toggle('light-mode', isLight);
+      themeIcon.textContent = isLight ? '🌙' : '☀️';
+      themeText.textContent = isLight ? 'Dark' : 'Light';
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', isLight ? '#f6f8f7' : '#0b1110');
+      localStorage.setItem('mb-portfolio-theme', mode);
+    }
+
+    const savedTheme = localStorage.getItem('mb-portfolio-theme');
+    if (savedTheme) {
+      setTheme(savedTheme);
+    } else if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+      setTheme('light');
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const next = body.classList.contains('light-mode') ? 'dark' : 'light';
+      setTheme(next);
+    });
+
+    menuToggle.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.textContent = open ? '✕ Close' : '☰ Menu';
+    });
+
+    navLinks.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.textContent = '☰ Menu';
+      });
+    });
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        filterButtons.forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+
+        sections.forEach((sec) => {
+          if (sec.id === 'references') {
+            sec.classList.remove('is-hidden');
+            return;
+          }
+          const cat = sec.dataset.category;
+          const show = filter === 'all' || cat === filter;
+          sec.classList.toggle('is-hidden', !show);
+          if (show) {
+            sec.classList.add('is-visible');
+          }
+        });
+      });
+    });
+
+    function updateProgress() {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
+      progressBar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+      backToTop.classList.toggle('visible', window.scrollY > 450);
+    }
+
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress);
+    updateProgress();
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08 }
+      );
+      revealEls.forEach((el) => io.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add('is-visible'));
+    }
+  </script>
 </body>
 </html>
